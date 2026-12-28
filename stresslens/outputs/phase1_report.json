@@ -1,0 +1,1122 @@
+{
+  "note": "Analysis only. Datasets are never merged. User-facing scores and suggestions use transparent rules.",
+  "cv_settings": {
+    "method": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "datasets": {
+    "Stress_Dataset.csv": {
+      "dataset": "Stress_Dataset.csv",
+      "raw_shape": [
+        843,
+        26
+      ],
+      "cleaned_shape": [
+        813,
+        26
+      ],
+      "raw_missing_cells": 0,
+      "raw_exact_duplicates": 27,
+      "answer_only_duplicates_kept": 20,
+      "duplicate_header_check": {
+        "column_a": "Have you been dealing with anxiety or tension recently?",
+        "column_b_raw": "Have you been dealing with anxiety or tension recently?.1",
+        "identical_rows_raw": 229,
+        "different_rows_raw": 614,
+        "pearson_r_raw": 0.2071
+      },
+      "age_counts_after_dedup": {
+        "14": 4,
+        "15": 6,
+        "17": 26,
+        "18": 109,
+        "19": 274,
+        "20": 229,
+        "21": 116,
+        "22": 24,
+        "24": 6,
+        "28": 6,
+        "32": 3,
+        "36": 4,
+        "37": 3,
+        "41": 3,
+        "100": 3
+      },
+      "implausible_ages_removed": [
+        {
+          "age": 100,
+          "gender": 0,
+          "target": "Eustress"
+        },
+        {
+          "age": 100,
+          "gender": 0,
+          "target": "Eustress"
+        },
+        {
+          "age": 100,
+          "gender": 1,
+          "target": "Eustress"
+        }
+      ],
+      "label_mapping": {
+        "Distress (Negative Stress) - Stress that causes anxiety and impairs well-being.": "Distress",
+        "Eustress (Positive Stress) - Stress that motivates and enhances performance.": "Eustress",
+        "No Stress - Currently experiencing minimal to no stress.": "No Stress"
+      },
+      "raw_class_counts": {
+        "Eustress (Positive Stress) - Stress that motivates and enhances performance.": 768,
+        "No Stress - Currently experiencing minimal to no stress.": 43,
+        "Distress (Negative Stress) - Stress that causes anxiety and impairs well-being.": 32
+      },
+      "cleaned_class_counts": {
+        "Eustress": 742,
+        "No Stress": 42,
+        "Distress": 29
+      },
+      "cleaned_class_pct": {
+        "Eustress": 91.27,
+        "No Stress": 5.17,
+        "Distress": 3.57
+      },
+      "cleaning_changes": [
+        "Checked column names: no extra whitespace found.",
+        "Shortened target labels for readability (Eustress / Distress / No Stress).",
+        "Checked missing values: 0 missing cells found.",
+        "Flagged duplicate question header ('Have you been dealing with anxiety or tension recently?.1'): identical to 'Have you been dealing with anxiety or tension recently?' in 229/843 rows and different in 614 rows (Pearson r=0.2071). Kept as separate column for analysis with clear suffix.",
+        "Removed 27 exact duplicate rows (kept first occurrence); removed by class: {'Eustress': 23, 'Distress': 3, 'No Stress': 1}. Rows: 843 -> 816.",
+        "Removed 3 row(s) with implausible age (<14 or >80): [100, 100, 100]. Rows: 816 -> 813.",
+        "Kept 25 row(s) with age 24-41 (possible mature/postgraduate students): {24: 6, 28: 6, 32: 3, 36: 4, 37: 3, 41: 3}.",
+        "Checked duplicate survey answers ignoring Gender/Age: 20 row(s) found (kept because two different students can share the same answers).",
+        "Verified all 23 survey item columns are within range 1-5."
+      ],
+      "cleaned_file": "C:\\Users\\user\\.gemini\\antigravity\\scratch\\stresslens\\outputs\\Stress_Dataset_cleaned.csv",
+      "label_derivation_check": {
+        "num_survey_items": 23,
+        "total_score_by_class": {
+          "No Stress": {
+            "count": 42,
+            "min": 35,
+            "q25": 39.25,
+            "median": 42.0,
+            "mean": 41.48,
+            "q75": 44.0,
+            "max": 45
+          },
+          "Eustress": {
+            "count": 742,
+            "min": 46,
+            "q25": 54.0,
+            "median": 60.0,
+            "mean": 60.32,
+            "q75": 66.0,
+            "max": 80
+          },
+          "Distress": {
+            "count": 29,
+            "min": 81,
+            "q25": 83.0,
+            "median": 86.0,
+            "mean": 87.83,
+            "q75": 89.0,
+            "max": 115
+          }
+        },
+        "total_score_without_attendance_by_class": {
+          "No Stress": {
+            "min": 33,
+            "median": 39.0,
+            "mean": 39.02,
+            "max": 44
+          },
+          "Eustress": {
+            "min": 41,
+            "median": 56.0,
+            "mean": 57.03,
+            "max": 77
+          },
+          "Distress": {
+            "min": 76,
+            "median": 82.0,
+            "mean": 84.03,
+            "max": 110
+          }
+        },
+        "total_score_only_cv_balanced_acc": {
+          "DecisionTree_depth3_mean": 1.0,
+          "DecisionTree_depth3_std": 0.0,
+          "LogisticRegression_balanced_mean": 0.9834,
+          "LogisticRegression_balanced_std": 0.0068,
+          "LogisticRegression_no_attendance_mean": 0.9744,
+          "LogisticRegression_no_attendance_std": 0.009
+        },
+        "top_item_correlations_with_ordinal_target": [
+          {
+            "feature": "Have you noticed a rapid heartbeat or palpitations?",
+            "pearson_r_with_ordinal_target": 0.3016
+          },
+          {
+            "feature": "Have you been dealing with anxiety or tension recently?",
+            "pearson_r_with_ordinal_target": 0.2762
+          },
+          {
+            "feature": "Do you get irritated easily?",
+            "pearson_r_with_ordinal_target": 0.2706
+          },
+          {
+            "feature": "Have you been dealing with anxiety or tension recently? [COL_2_DUPLICATE_HEADER]",
+            "pearson_r_with_ordinal_target": 0.2667
+          },
+          {
+            "feature": "Do you face any sleep problems or difficulties falling asleep?",
+            "pearson_r_with_ordinal_target": 0.2636
+          },
+          {
+            "feature": "Is your working environment unpleasant or stressful?",
+            "pearson_r_with_ordinal_target": 0.2627
+          },
+          {
+            "feature": "Have you been getting headaches more often than usual?",
+            "pearson_r_with_ordinal_target": 0.2586
+          },
+          {
+            "feature": "Do you struggle to find time for relaxation and leisure activities?",
+            "pearson_r_with_ordinal_target": 0.2429
+          },
+          {
+            "feature": "Do you lack confidence in your choice of academic subjects?",
+            "pearson_r_with_ordinal_target": 0.2345
+          },
+          {
+            "feature": "Have you recently experienced stress in your life?",
+            "pearson_r_with_ordinal_target": 0.2342
+          }
+        ],
+        "bottom_item_correlations_with_ordinal_target": [
+          {
+            "feature": "Do you feel overwhelmed with your academic workload?",
+            "pearson_r_with_ordinal_target": 0.2012
+          },
+          {
+            "feature": "Do you find that your relationship often causes you stress?",
+            "pearson_r_with_ordinal_target": 0.1899
+          },
+          {
+            "feature": "Do you attend classes regularly?",
+            "pearson_r_with_ordinal_target": 0.1713
+          },
+          {
+            "feature": "Age",
+            "pearson_r_with_ordinal_target": 0.0722
+          },
+          {
+            "feature": "Gender",
+            "pearson_r_with_ordinal_target": -0.0119
+          }
+        ]
+      },
+      "single_feature_top10_balanced_acc": [
+        {
+          "feature": "Gender",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        },
+        {
+          "feature": "Have you recently experienced stress in your life?",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        },
+        {
+          "feature": "Have you noticed a rapid heartbeat or palpitations?",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        },
+        {
+          "feature": "Have you been dealing with anxiety or tension recently?",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        },
+        {
+          "feature": "Do you face any sleep problems or difficulties falling asleep?",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        },
+        {
+          "feature": "Have you been dealing with anxiety or tension recently? [COL_2_DUPLICATE_HEADER]",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        },
+        {
+          "feature": "Have you been getting headaches more often than usual?",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        },
+        {
+          "feature": "Do you get irritated easily?",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        },
+        {
+          "feature": "Do you have trouble concentrating on your academic tasks?",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        },
+        {
+          "feature": "Have you been feeling sadness or low mood?",
+          "mean_balanced_accuracy": 0.3333,
+          "std_balanced_accuracy": 0.0
+        }
+      ],
+      "models_balanced_weights_lr_rf": {
+        "Logistic Regression": {
+          "fold_balanced_accuracy": [
+            0.9888,
+            0.9404,
+            0.9169,
+            0.9932,
+            0.8337
+          ],
+          "mean_fold_balanced_accuracy": 0.9346,
+          "std_fold_balanced_accuracy": 0.0581,
+          "oof_balanced_accuracy": 0.9336,
+          "oof_accuracy": 0.9606,
+          "per_class": {
+            "No Stress": {
+              "precision": 0.6333,
+              "recall": 0.9048,
+              "f1_score": 0.7451,
+              "support": 42
+            },
+            "Eustress": {
+              "precision": 0.9917,
+              "recall": 0.965,
+              "f1_score": 0.9781,
+              "support": 742
+            },
+            "Distress": {
+              "precision": 0.871,
+              "recall": 0.931,
+              "f1_score": 0.9,
+              "support": 29
+            }
+          },
+          "confusion_matrix_labels": [
+            "No Stress",
+            "Eustress",
+            "Distress"
+          ],
+          "confusion_matrix": [
+            [
+              38,
+              4,
+              0
+            ],
+            [
+              22,
+              716,
+              4
+            ],
+            [
+              0,
+              2,
+              27
+            ]
+          ]
+        },
+        "Random Forest": {
+          "fold_balanced_accuracy": [
+            0.6483,
+            0.6806,
+            0.6066,
+            0.4792,
+            0.47
+          ],
+          "mean_fold_balanced_accuracy": 0.5769,
+          "std_fold_balanced_accuracy": 0.0868,
+          "oof_balanced_accuracy": 0.5805,
+          "oof_accuracy": 0.9385,
+          "per_class": {
+            "No Stress": {
+              "precision": 0.7727,
+              "recall": 0.4048,
+              "f1_score": 0.5312,
+              "support": 42
+            },
+            "Eustress": {
+              "precision": 0.9436,
+              "recall": 0.9919,
+              "f1_score": 0.9671,
+              "support": 742
+            },
+            "Distress": {
+              "precision": 0.9091,
+              "recall": 0.3448,
+              "f1_score": 0.5,
+              "support": 29
+            }
+          },
+          "confusion_matrix_labels": [
+            "No Stress",
+            "Eustress",
+            "Distress"
+          ],
+          "confusion_matrix": [
+            [
+              17,
+              25,
+              0
+            ],
+            [
+              5,
+              736,
+              1
+            ],
+            [
+              0,
+              19,
+              10
+            ]
+          ]
+        },
+        "Gradient Boosting": {
+          "fold_balanced_accuracy": [
+            0.7039,
+            0.7083,
+            0.6089,
+            0.5089,
+            0.3727
+          ],
+          "mean_fold_balanced_accuracy": 0.5805,
+          "std_fold_balanced_accuracy": 0.127,
+          "oof_balanced_accuracy": 0.581,
+          "oof_accuracy": 0.9397,
+          "per_class": {
+            "No Stress": {
+              "precision": 0.8095,
+              "recall": 0.4048,
+              "f1_score": 0.5397,
+              "support": 42
+            },
+            "Eustress": {
+              "precision": 0.9437,
+              "recall": 0.9933,
+              "f1_score": 0.9678,
+              "support": 742
+            },
+            "Distress": {
+              "precision": 0.9091,
+              "recall": 0.3448,
+              "f1_score": 0.5,
+              "support": 29
+            }
+          },
+          "confusion_matrix_labels": [
+            "No Stress",
+            "Eustress",
+            "Distress"
+          ],
+          "confusion_matrix": [
+            [
+              17,
+              25,
+              0
+            ],
+            [
+              4,
+              737,
+              1
+            ],
+            [
+              0,
+              19,
+              10
+            ]
+          ]
+        }
+      },
+      "sensitivity_without_duplicate_header_col": {
+        "Logistic Regression": {
+          "oof_balanced_accuracy": 0.9512,
+          "oof_accuracy": 0.9582
+        },
+        "Random Forest": {
+          "oof_balanced_accuracy": 0.5738,
+          "oof_accuracy": 0.9397
+        },
+        "Gradient Boosting": {
+          "oof_balanced_accuracy": 0.528,
+          "oof_accuracy": 0.9274
+        }
+      },
+      "top10_rf_importances_analysis_only": [
+        {
+          "feature": "Have you noticed a rapid heartbeat or palpitations?",
+          "importance": 0.0957
+        },
+        {
+          "feature": "Do you get irritated easily?",
+          "importance": 0.0902
+        },
+        {
+          "feature": "Have you been dealing with anxiety or tension recently? [COL_2_DUPLICATE_HEADER]",
+          "importance": 0.0735
+        },
+        {
+          "feature": "Do you face any sleep problems or difficulties falling asleep?",
+          "importance": 0.0732
+        },
+        {
+          "feature": "Have you been dealing with anxiety or tension recently?",
+          "importance": 0.0603
+        },
+        {
+          "feature": "Do you struggle to find time for relaxation and leisure activities?",
+          "importance": 0.0469
+        },
+        {
+          "feature": "Have you been feeling sadness or low mood?",
+          "importance": 0.0418
+        },
+        {
+          "feature": "Have you been getting headaches more often than usual?",
+          "importance": 0.0417
+        },
+        {
+          "feature": "Is your working environment unpleasant or stressful?",
+          "importance": 0.0398
+        },
+        {
+          "feature": "Are you facing any difficulties with your professors or instructors?",
+          "importance": 0.0366
+        }
+      ]
+    },
+    "StressLevelDataset.csv": {
+      "dataset": "StressLevelDataset.csv",
+      "raw_shape": [
+        1100,
+        21
+      ],
+      "cleaned_shape": [
+        1100,
+        21
+      ],
+      "raw_missing_cells": 0,
+      "raw_exact_duplicates": 0,
+      "feature_only_duplicates": 0,
+      "cleaned_class_counts": {
+        "0": 373,
+        "1": 358,
+        "2": 369
+      },
+      "cleaned_class_pct": {
+        "0": 33.91,
+        "1": 32.55,
+        "2": 33.55
+      },
+      "cleaning_changes": [
+        "Checked column names: no extra whitespace found.",
+        "Checked missing values: 0 missing cells found.",
+        "Checked exact duplicate rows: 0 found.",
+        "Checked duplicate feature rows (ignoring target): 0 found.",
+        "Verified all 21 columns are numeric integers (no rows dropped)."
+      ],
+      "cleaned_file": "C:\\Users\\user\\.gemini\\antigravity\\scratch\\stresslens\\outputs\\StressLevelDataset_cleaned.csv",
+      "feature_summary": {
+        "anxiety_level": {
+          "min": 0,
+          "max": 21,
+          "nunique": 22
+        },
+        "self_esteem": {
+          "min": 0,
+          "max": 30,
+          "nunique": 31
+        },
+        "mental_health_history": {
+          "min": 0,
+          "max": 1,
+          "nunique": 2
+        },
+        "depression": {
+          "min": 0,
+          "max": 27,
+          "nunique": 28
+        },
+        "headache": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "blood_pressure": {
+          "min": 1,
+          "max": 3,
+          "nunique": 3
+        },
+        "sleep_quality": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "breathing_problem": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "noise_level": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "living_conditions": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "safety": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "basic_needs": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "academic_performance": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "study_load": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "teacher_student_relationship": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "future_career_concerns": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "social_support": {
+          "min": 0,
+          "max": 3,
+          "nunique": 4
+        },
+        "peer_pressure": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "extracurricular_activities": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        },
+        "bullying": {
+          "min": 0,
+          "max": 5,
+          "nunique": 6
+        }
+      },
+      "synthetic_pattern_checks": {
+        "blood_pressure_vs_stress_level": {
+          "1": {
+            "0": 0,
+            "1": 300,
+            "2": 0
+          },
+          "2": {
+            "0": 300,
+            "1": 0,
+            "2": 0
+          },
+          "3": {
+            "0": 73,
+            "1": 58,
+            "2": 369
+          }
+        },
+        "blood_pressure_dominant_class_map": {
+          "1": 1,
+          "2": 0,
+          "3": 2
+        },
+        "blood_pressure_alone_correct_rows": 969,
+        "blood_pressure_alone_accuracy": 0.8809,
+        "single_feature_balanced_acc_all": [
+          {
+            "feature": "future_career_concerns",
+            "mean_balanced_accuracy": 0.8823,
+            "std_balanced_accuracy": 0.0177
+          },
+          {
+            "feature": "blood_pressure",
+            "mean_balanced_accuracy": 0.8808,
+            "std_balanced_accuracy": 0.0159
+          },
+          {
+            "feature": "depression",
+            "mean_balanced_accuracy": 0.8791,
+            "std_balanced_accuracy": 0.023
+          },
+          {
+            "feature": "anxiety_level",
+            "mean_balanced_accuracy": 0.8782,
+            "std_balanced_accuracy": 0.0124
+          },
+          {
+            "feature": "sleep_quality",
+            "mean_balanced_accuracy": 0.8763,
+            "std_balanced_accuracy": 0.0164
+          },
+          {
+            "feature": "bullying",
+            "mean_balanced_accuracy": 0.8747,
+            "std_balanced_accuracy": 0.0102
+          },
+          {
+            "feature": "self_esteem",
+            "mean_balanced_accuracy": 0.8507,
+            "std_balanced_accuracy": 0.0261
+          },
+          {
+            "feature": "headache",
+            "mean_balanced_accuracy": 0.7819,
+            "std_balanced_accuracy": 0.0157
+          },
+          {
+            "feature": "extracurricular_activities",
+            "mean_balanced_accuracy": 0.7471,
+            "std_balanced_accuracy": 0.0124
+          },
+          {
+            "feature": "basic_needs",
+            "mean_balanced_accuracy": 0.7449,
+            "std_balanced_accuracy": 0.0156
+          },
+          {
+            "feature": "teacher_student_relationship",
+            "mean_balanced_accuracy": 0.7429,
+            "std_balanced_accuracy": 0.0253
+          },
+          {
+            "feature": "social_support",
+            "mean_balanced_accuracy": 0.7428,
+            "std_balanced_accuracy": 0.0215
+          },
+          {
+            "feature": "safety",
+            "mean_balanced_accuracy": 0.7402,
+            "std_balanced_accuracy": 0.0123
+          },
+          {
+            "feature": "academic_performance",
+            "mean_balanced_accuracy": 0.7395,
+            "std_balanced_accuracy": 0.0329
+          },
+          {
+            "feature": "peer_pressure",
+            "mean_balanced_accuracy": 0.727,
+            "std_balanced_accuracy": 0.0136
+          },
+          {
+            "feature": "noise_level",
+            "mean_balanced_accuracy": 0.6599,
+            "std_balanced_accuracy": 0.0394
+          },
+          {
+            "feature": "breathing_problem",
+            "mean_balanced_accuracy": 0.6528,
+            "std_balanced_accuracy": 0.0289
+          },
+          {
+            "feature": "study_load",
+            "mean_balanced_accuracy": 0.643,
+            "std_balanced_accuracy": 0.0198
+          },
+          {
+            "feature": "living_conditions",
+            "mean_balanced_accuracy": 0.6103,
+            "std_balanced_accuracy": 0.0243
+          },
+          {
+            "feature": "mental_health_history",
+            "mean_balanced_accuracy": 0.5966,
+            "std_balanced_accuracy": 0.0023
+          }
+        ],
+        "top6_feature_ranges_by_class": {
+          "future_career_concerns": {
+            "0": {
+              "min": 0,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "max": 5
+            },
+            "1": {
+              "min": 0,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 3.0,
+              "max": 5
+            },
+            "2": {
+              "min": 0,
+              "q25": 4.0,
+              "median": 4.0,
+              "q75": 5.0,
+              "max": 5
+            }
+          },
+          "blood_pressure": {
+            "0": {
+              "min": 2,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 2.0,
+              "max": 3
+            },
+            "1": {
+              "min": 1,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "max": 3
+            },
+            "2": {
+              "min": 3,
+              "q25": 3.0,
+              "median": 3.0,
+              "q75": 3.0,
+              "max": 3
+            }
+          },
+          "depression": {
+            "0": {
+              "min": 0,
+              "q25": 2.0,
+              "median": 5.0,
+              "q75": 8.0,
+              "max": 27
+            },
+            "1": {
+              "min": 0,
+              "q25": 10.0,
+              "median": 12.0,
+              "q75": 13.0,
+              "max": 27
+            },
+            "2": {
+              "min": 0,
+              "q25": 17.0,
+              "median": 21.0,
+              "q75": 24.0,
+              "max": 27
+            }
+          },
+          "anxiety_level": {
+            "0": {
+              "min": 0,
+              "q25": 2.0,
+              "median": 5.0,
+              "q75": 7.0,
+              "max": 21
+            },
+            "1": {
+              "min": 1,
+              "q25": 10.0,
+              "median": 11.0,
+              "q75": 13.0,
+              "max": 21
+            },
+            "2": {
+              "min": 0,
+              "q25": 15.0,
+              "median": 18.0,
+              "q75": 19.0,
+              "max": 21
+            }
+          },
+          "sleep_quality": {
+            "0": {
+              "min": 0,
+              "q25": 4.0,
+              "median": 4.0,
+              "q75": 5.0,
+              "max": 5
+            },
+            "1": {
+              "min": 0,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 3.0,
+              "max": 5
+            },
+            "2": {
+              "min": 0,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "max": 5
+            }
+          },
+          "bullying": {
+            "0": {
+              "min": 0,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "max": 5
+            },
+            "1": {
+              "min": 0,
+              "q25": 2.0,
+              "median": 3.0,
+              "q75": 3.0,
+              "max": 5
+            },
+            "2": {
+              "min": 0,
+              "q25": 4.0,
+              "median": 4.0,
+              "q75": 5.0,
+              "max": 5
+            }
+          }
+        }
+      },
+      "models_unweighted_near_balanced_classes": {
+        "Logistic Regression": {
+          "fold_balanced_accuracy": [
+            0.9227,
+            0.9044,
+            0.8685,
+            0.8681,
+            0.8909
+          ],
+          "mean_fold_balanced_accuracy": 0.8909,
+          "std_fold_balanced_accuracy": 0.021,
+          "oof_balanced_accuracy": 0.8909,
+          "oof_accuracy": 0.8909,
+          "per_class": {
+            "0": {
+              "precision": 0.8803,
+              "recall": 0.8874,
+              "f1_score": 0.8838,
+              "support": 373
+            },
+            "1": {
+              "precision": 0.9244,
+              "recall": 0.8883,
+              "f1_score": 0.906,
+              "support": 358
+            },
+            "2": {
+              "precision": 0.8711,
+              "recall": 0.897,
+              "f1_score": 0.8838,
+              "support": 369
+            }
+          },
+          "confusion_matrix_labels": [
+            "0",
+            "1",
+            "2"
+          ],
+          "confusion_matrix": [
+            [
+              331,
+              14,
+              28
+            ],
+            [
+              19,
+              318,
+              21
+            ],
+            [
+              26,
+              12,
+              331
+            ]
+          ]
+        },
+        "Random Forest": {
+          "fold_balanced_accuracy": [
+            0.8864,
+            0.8953,
+            0.8504,
+            0.8728,
+            0.8728
+          ],
+          "mean_fold_balanced_accuracy": 0.8755,
+          "std_fold_balanced_accuracy": 0.0152,
+          "oof_balanced_accuracy": 0.8754,
+          "oof_accuracy": 0.8755,
+          "per_class": {
+            "0": {
+              "precision": 0.8468,
+              "recall": 0.874,
+              "f1_score": 0.8602,
+              "support": 373
+            },
+            "1": {
+              "precision": 0.9099,
+              "recall": 0.8743,
+              "f1_score": 0.8917,
+              "support": 358
+            },
+            "2": {
+              "precision": 0.8733,
+              "recall": 0.878,
+              "f1_score": 0.8757,
+              "support": 369
+            }
+          },
+          "confusion_matrix_labels": [
+            "0",
+            "1",
+            "2"
+          ],
+          "confusion_matrix": [
+            [
+              326,
+              19,
+              28
+            ],
+            [
+              26,
+              313,
+              19
+            ],
+            [
+              33,
+              12,
+              324
+            ]
+          ]
+        },
+        "Gradient Boosting": {
+          "fold_balanced_accuracy": [
+            0.9047,
+            0.8951,
+            0.8688,
+            0.8731,
+            0.8957
+          ],
+          "mean_fold_balanced_accuracy": 0.8875,
+          "std_fold_balanced_accuracy": 0.014,
+          "oof_balanced_accuracy": 0.8874,
+          "oof_accuracy": 0.8873,
+          "per_class": {
+            "0": {
+              "precision": 0.8934,
+              "recall": 0.8767,
+              "f1_score": 0.885,
+              "support": 373
+            },
+            "1": {
+              "precision": 0.8966,
+              "recall": 0.8966,
+              "f1_score": 0.8966,
+              "support": 358
+            },
+            "2": {
+              "precision": 0.8723,
+              "recall": 0.8889,
+              "f1_score": 0.8805,
+              "support": 369
+            }
+          },
+          "confusion_matrix_labels": [
+            "0",
+            "1",
+            "2"
+          ],
+          "confusion_matrix": [
+            [
+              327,
+              21,
+              25
+            ],
+            [
+              14,
+              321,
+              23
+            ],
+            [
+              25,
+              16,
+              328
+            ]
+          ]
+        }
+      },
+      "sensitivity_without_blood_pressure": {
+        "Logistic Regression": {
+          "oof_balanced_accuracy": 0.8774,
+          "oof_accuracy": 0.8773
+        },
+        "Random Forest": {
+          "oof_balanced_accuracy": 0.879,
+          "oof_accuracy": 0.8791
+        },
+        "Gradient Boosting": {
+          "oof_balanced_accuracy": 0.8847,
+          "oof_accuracy": 0.8845
+        }
+      },
+      "top10_rf_importances_analysis_only": [
+        {
+          "feature": "blood_pressure",
+          "importance": 0.1701
+        },
+        {
+          "feature": "sleep_quality",
+          "importance": 0.0782
+        },
+        {
+          "feature": "anxiety_level",
+          "importance": 0.0647
+        },
+        {
+          "feature": "depression",
+          "importance": 0.0602
+        },
+        {
+          "feature": "future_career_concerns",
+          "importance": 0.0593
+        },
+        {
+          "feature": "social_support",
+          "importance": 0.058
+        },
+        {
+          "feature": "safety",
+          "importance": 0.0566
+        },
+        {
+          "feature": "basic_needs",
+          "importance": 0.0561
+        },
+        {
+          "feature": "academic_performance",
+          "importance": 0.0549
+        },
+        {
+          "feature": "extracurricular_activities",
+          "importance": 0.0536
+        }
+      ]
+    }
+  }
+}
